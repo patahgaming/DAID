@@ -1,0 +1,49 @@
+{
+  "id": "player_1",
+  "name": "Aric Stoneblade",
+  "class": "Fighter",
+  "level": 3,
+  "stats": {
+    "hp": {
+      "current": 35,
+      "max": 35
+    },
+    "mana": {
+      "current": 0,
+      "max": 0
+    },
+    "ac": 16,
+    "str": 16,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 11,
+    "cha": 8
+  },
+  "conditions": [],
+  "conditionTimers": {},
+  "inventory": [
+    {
+      "id": "longsword_plus1",
+      "name": "Longsword +1",
+      "qty": 1
+    },
+    {
+      "id": "health_potion",
+      "name": "Health Potion",
+      "qty": 2
+    }
+  ],
+  "actions": [
+    {
+      "id": "longsword",
+      "name": "Longsword +1",
+      "type": "melee",
+      "attackBonus": 6,
+      "damage": "1d8+3",
+      "damageType": "slashing"
+    }
+  ],
+  "gold": 45,
+  "xp": 900
+}

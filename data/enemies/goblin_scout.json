@@ -1,0 +1,27 @@
+{
+  "id": "goblin_scout",
+  "name": "Goblin Scout",
+  "type": "enemy",
+  "level": 1,
+  "stats": {
+    "hp": { "current": 8, "max": 8 },
+    "ac": 13,
+    "str": 8, "dex": 14, "con": 10,
+    "int": 8, "wis": 8, "cha": 8
+  },
+  "actions": [
+    {
+      "id": "scimitar",
+      "name": "Scimitar",
+      "type": "melee",
+      "attackBonus": 4,
+      "damage": "1d6+2",
+      "damageType": "slashing"
+    }
+  ],
+  "conditions": [],
+  "xpReward": 50,
+  "loot": [
+    { "id": "gold", "qty": "1d6", "chance": 1.0 }
+  ]
+}

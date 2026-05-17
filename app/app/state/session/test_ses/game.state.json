@@ -1,0 +1,11 @@
+{
+  "sessionId": "test_ses",
+  "mode": "dm",
+  "phase": "exploration",
+  "round": 0,
+  "turn": 0,
+  "initiativeOrder": [],
+  "currentActor": null,
+  "location": "ironholm_gate",
+  "createdAt": "2026-05-16T18:05:08.697Z"
+}

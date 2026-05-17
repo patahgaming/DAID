@@ -1,0 +1,48 @@
+{
+  "format": "azgaar_fmg",
+  "version": "1.0",
+  "features": [
+    {
+      "id": "ironholm",
+      "name": "Ironholm",
+      "type": "city",
+      "population": 5000,
+      "description": "A fortified mining city in the northern mountains. Known for its steel and stubborn dwarven population.",
+      "region": "northern_mountains",
+      "coordinates": { "x": 450, "y": 200 }
+    },
+    {
+      "id": "veldrath",
+      "name": "Veldrath",
+      "type": "village",
+      "population": 300,
+      "description": "A small farming village on the edge of the Whispering Woods.",
+      "region": "central_plains",
+      "coordinates": { "x": 350, "y": 400 }
+    },
+    {
+      "id": "whispering_woods",
+      "name": "Whispering Woods",
+      "type": "forest",
+      "description": "An ancient forest where the trees whisper secrets of the past. Home to fey creatures and forgotten ruins.",
+      "region": "central_plains",
+      "coordinates": { "x": 300, "y": 380 }
+    },
+    {
+      "id": "morghast_ruins",
+      "name": "Ruins of Morghast",
+      "type": "dungeon",
+      "description": "The crumbled remains of an ancient fortress. Rumored to hold the Crown of Shadows.",
+      "region": "southern_wastes",
+      "coordinates": { "x": 500, "y": 600 }
+    },
+    {
+      "id": "ironholm_gate",
+      "name": "Ironholm Gate",
+      "type": "landmark",
+      "description": "The massive stone gate leading into Ironholm. Guarded day and night by the Iron Watch.",
+      "region": "northern_mountains",
+      "coordinates": { "x": 445, "y": 210 }
+    }
+  ]
+}

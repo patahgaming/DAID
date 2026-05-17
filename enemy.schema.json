@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Enemy/NPC",
+  "type": "object",
+  "required": ["id", "name", "type", "stats", "actions"],
+  "properties": {
+    "id":    { "type": "string", "example": "goblin_scout" },
+    "name":  { "type": "string", "example": "Goblin Scout" },
+    "type":  { "type": "string", "enum": ["enemy", "npc", "boss"] },
+    "level": { "type": "integer", "default": 1 },
+    "stats": {
+      "type": "object",
+      "required": ["hp", "ac"],
+      "properties": {
+        "hp":  { "type": "object", "properties": { "current": {"type":"integer"}, "max": {"type":"integer"} } },
+        "ac":  { "type": "integer" },
+        "str": { "type": "integer", "default": 10 },
+        "dex": { "type": "integer", "default": 10 },
+        "con": { "type": "integer", "default": 10 },
+        "int": { "type": "integer", "default": 10 },
+        "wis": { "type": "integer", "default": 10 },
+        "cha": { "type": "integer", "default": 10 }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "attackBonus", "damage"],
+        "properties": {
+          "id":           { "type": "string" },
+          "name":         { "type": "string" },
+          "type":         { "type": "string", "enum": ["melee", "ranged", "spell", "special"] },
+          "attackBonus":  { "type": "integer" },
+          "damage":       { "type": "string", "example": "1d6+2" },
+          "damageType":   { "type": "string", "example": "slashing" },
+          "range":        { "type": "integer", "description": "feet, untuk ranged" }
+        }
+      }
+    },
+    "conditions":   { "type": "array", "items": {"type":"string"} },
+    "conditionTimers": { "type": "object" },
+    "xpReward":     { "type": "integer" },
+    "loot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id":     { "type": "string" },
+          "qty":    { "type": "string", "example": "1d6" },
+          "chance": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "dialogue": {
+      "type": "array",
+      "description": "Hanya untuk NPC — baris dialog untuk DeepSeek context",
+      "items": {"type": "string"}
+    }
+  }
+}

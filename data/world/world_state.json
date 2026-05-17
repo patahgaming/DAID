@@ -1,0 +1,49 @@
+{
+  "lastUpdated": "ses_001",
+  "locations": {
+    "veldrath": {
+      "status": "destroyed",
+      "reason": "Dibakar oleh Morghast the Shadow Lord",
+      "session": 3
+    },
+    "ironholm_gate": {
+      "status": "reinforced",
+      "reason": "Gerbang diperkuat setelah serangan goblin",
+      "session": 2
+    }
+  },
+  "npcs": {
+    "aldric_merchant": {
+      "status": "dead",
+      "killedBy": "players",
+      "session": 2,
+      "note": "Ternyata mata-mata Thieves Guild"
+    },
+    "elara_druid": {
+      "status": "ally",
+      "location": "whispering_woods",
+      "relationship": "friendly",
+      "session": 1
+    }
+  },
+  "factions": {
+    "thieves_guild": {
+      "playerRelation": "enemy",
+      "changedSession": 4,
+      "note": "Guild mengirim assassin setelah kematian Aldric"
+    },
+    "iron_watch": {
+      "playerRelation": "ally",
+      "changedSession": 2,
+      "note": "Players membantu pertahanan Ironholm Gate"
+    }
+  },
+  "activeEvents": [
+    {
+      "id": "shadow_cult_rising",
+      "title": "Kultus Bayangan Bangkit",
+      "description": "Pengikut Morghast mulai muncul di seluruh kerajaan.",
+      "threat": "medium"
+    }
+  ]
+}

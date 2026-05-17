@@ -1,0 +1,25 @@
+.env
+
+# Data volumes
+mysql_data/
+qdrant_data/
+
+# SRD (cloned via make setup)
+data/srd-5e-2024/
+
+# Node
+node_modules/
+app/backend/node_modules/
+app/backend/dist/
+scripts/seed-db/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

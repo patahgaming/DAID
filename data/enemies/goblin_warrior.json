@@ -1,0 +1,27 @@
+{
+  "id": "goblin_warrior",
+  "name": "Goblin Warrior",
+  "type": "enemy",
+  "level": 1,
+  "stats": {
+    "hp": { "current": 10, "max": 10 },
+    "ac": 14,
+    "str": 10, "dex": 12, "con": 10,
+    "int": 6, "wis": 6, "cha": 6
+  },
+  "actions": [
+    {
+      "id": "shortsword",
+      "name": "Shortsword",
+      "type": "melee",
+      "attackBonus": 3,
+      "damage": "1d6+1",
+      "damageType": "piercing"
+    }
+  ],
+  "conditions": [],
+  "xpReward": 50,
+  "loot": [
+    { "id": "gold", "qty": "1d6", "chance": 1.0 }
+  ]
+}

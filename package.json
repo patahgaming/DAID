@@ -1,0 +1,19 @@
+{
+  "name": "daid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DnD AI System - Root workspace",
+  "scripts": {
+    "setup": "make setup",
+    "up": "docker compose up -d",
+    "down": "docker compose down",
+    "build": "cd app/backend && pnpm build"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.2.0",
+    "@langchain/openai": "^0.2.0",
+    "@langchain/community": "^0.2.0",
+    "@qdrant/js-client-rest": "^1.9.0",
+    "mysql2": "^3.9.0"
+  }
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>DnD AI System — DAID</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0f;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #e0d6c2;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    #overlay > * {
+      pointer-events: all;
+    }
+
+    /* ── Panels ── */
+    .panel {
+      position: absolute;
+      background: rgba(15, 15, 25, 0.92);
+      border: 1px solid rgba(180, 150, 100, 0.3);
+      border-radius: 8px;
+      padding: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+    }
+
+    /* ── Chat Log ── */
+    #chat-log {
+      bottom: 60px;
+      left: 12px;
+      width: 380px;
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    #chat-log .msg { padding: 4px 8px; border-radius: 4px; }
+    #chat-log .msg.system { color: #8a8; font-style: italic; }
+    #chat-log .msg.chat { background: rgba(255,255,255,0.05); }
+    #chat-log .msg.narration { color: #d4b896; font-style: italic; border-left: 2px solid #b89664; padding-left: 10px; }
+    #chat-log .msg.you { color: #6af; }
+    #chat-log .msg.error { color: #f66; }
+
+    /* ── Command Input ── */
+    #command-bar {
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+    }
+    #command-input {
+      flex: 1;
+      background: rgba(20, 20, 35, 0.95);
+      border: 1px solid rgba(180, 150, 100, 0.4);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #e0d6c2;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #command-input:focus { border-color: #b89664; }
+    #command-input::placeholder { color: rgba(180, 150, 100, 0.4); }
+    #send-btn {
+      background: rgba(180, 150, 100, 0.2);
+      border: 1px solid rgba(180, 150, 100, 0.4);
+      border-radius: 6px;
+      padding: 10px 18px;
+      color: #d4b896;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #send-btn:hover { background: rgba(180, 150, 100, 0.35); }
+
+    /* ── Stat Panel ── */
+    #stat-panel {
+      top: 12px;
+      right: 12px;
+      width: 240px;
+      font-size: 13px;
+    }
+    #stat-panel h3 { margin-bottom: 8px; color: #d4b896; font-size: 15px; }
+    .stat-row { display: flex; justify-content: space-between; padding: 2px 0; }
+    .stat-label { color: #8a8a7a; }
+    .stat-value { color: #d4b896; font-weight: 600; }
+    .hp-bar-bg {
+      height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px;
+      margin: 4px 0 8px; overflow: hidden;
+    }
+    .hp-bar-fill {
+      height: 100%; background: linear-gradient(90deg, #c44, #e66);
+      border-radius: 4px; transition: width 0.5s ease;
+    }
+    .condition-tag {
+      display: inline-block;
+      background: rgba(200, 50, 50, 0.3);
+      border: 1px solid rgba(200, 50, 50, 0.5);
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin: 2px;
+      font-size: 11px;
+      color: #f88;
+    }
+
+    /* ── Dice Roller ── */
+    #dice-roller {
+      bottom: 60px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+    }
+    .dice-btn {
+      background: rgba(180, 150, 100, 0.15);
+      border: 1px solid rgba(180, 150, 100, 0.3);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #d4b896;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dice-btn:hover { background: rgba(180, 150, 100, 0.3); transform: translateY(-1px); }
+    .dice-btn:active { transform: translateY(0); }
+
+    /* ── Mode Indicator ── */
+    #mode-indicator {
+      top: 12px;
+      left: 12px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    #mode-indicator.dm { background: rgba(100, 150, 255, 0.2); border: 1px solid rgba(100, 150, 255, 0.4); color: #8af; }
+    #mode-indicator.autopilot { background: rgba(200, 100, 100, 0.2); border: 1px solid rgba(200, 100, 100, 0.4); color: #f88; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(180,150,100,0.3); border-radius: 2px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      #chat-log { width: 260px; max-height: 200px; font-size: 12px; }
+      #stat-panel { width: 180px; font-size: 11px; }
+      #dice-roller { bottom: 50px; gap: 4px; }
+      .dice-btn { padding: 6px 8px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div id="overlay">
+    <div id="mode-indicator" class="dm">DM Mode</div>
+    <div id="stat-panel" class="panel">
+      <h3 id="player-name">Loading...</h3>
+      <div class="hp-bar-bg"><div id="hp-bar" class="hp-bar-fill" style="width: 80%"></div></div>
+      <div class="stat-row"><span class="stat-label">HP</span><span id="hp-text" class="stat-value">28/35</span></div>
+      <div class="stat-row"><span class="stat-label">AC</span><span id="ac-text" class="stat-value">16</span></div>
+      <div class="stat-row"><span class="stat-label">Level</span><span id="level-text" class="stat-value">3</span></div>
+      <div id="conditions-container" style="margin-top: 6px;"></div>
+      <div style="margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px;">
+        <div class="stat-row"><span class="stat-label">STR</span><span class="stat-value">16</span></div>
+        <div class="stat-row"><span class="stat-label">DEX</span><span class="stat-value">12</span></div>
+        <div class="stat-row"><span class="stat-label">CON</span><span class="stat-value">14</span></div>
+        <div class="stat-row"><span class="stat-label">INT</span><span class="stat-value">10</span></div>
+        <div class="stat-row"><span class="stat-label">WIS</span><span class="stat-value">11</span></div>
+        <div class="stat-row"><span class="stat-label">CHA</span><span class="stat-value">8</span></div>
+      </div>
+    </div>
+
+    <div id="chat-log"></div>
+
+    <div id="command-bar">
+      <input id="command-input" type="text" placeholder="Ketik command... (/atk, /spell, /ask, /roll)" autofocus>
+      <button id="send-btn">Send</button>
+    </div>
+
+    <div id="dice-roller">
+      <button class="dice-btn" data-dice="d4">d4</button>
+      <button class="dice-btn" data-dice="d6">d6</button>
+      <button class="dice-btn" data-dice="d8">d8</button>
+      <button class="dice-btn" data-dice="d10">d10</button>
+      <button class="dice-btn" data-dice="d12">d12</button>
+      <button class="dice-btn" data-dice="d20">d20</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
